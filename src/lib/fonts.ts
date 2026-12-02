@@ -1,14 +1,11 @@
 import localFont from "next/font/local";
-import { Cormorant_Garamond, Libre_Caslon_Text, Montserrat, Jost } from "next/font/google";
 
 /**
  * next/font/local is compiled, not executed, so every call has to sit at
- * module scope with literal paths. Playfair Display (the giant chapter
- * numerals and the closing headline) and Bodoni Moda (the hero subheading)
- * are both SIL OFL and need real italics, so they're self-hosted from
- * Fontsource files. The rest come through next/font/google, which
- * downloads and self-hosts at build time, so nothing calls out to Google at
- * runtime.
+ * module scope with literal paths. All six families are SIL OFL and
+ * self-hosted from Fontsource's latin subsets, so a build never has to reach
+ * Google Fonts (next/font/google fetches at build time, and that fetch
+ * failed on Netlify) and nothing calls out to Google at runtime.
  */
 export const playfair = localFont({
   src: [
@@ -34,35 +31,33 @@ export const bodoni = localFont({
   fallback: ["Didot", "Times New Roman", "serif"],
 });
 
-export const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  // 600 is the testimonial initials; the italic is the work page's pull quote.
-  weight: ["500", "600"],
-  style: ["normal", "italic"],
+export const cormorant = localFont({
+  src: [
+    { path: "../fonts/cormorant-garamond-latin-wght-normal.woff2", weight: "300 700", style: "normal" },
+    // The work page's pull quote.
+    { path: "../fonts/cormorant-garamond-latin-wght-italic.woff2", weight: "300 700", style: "italic" },
+  ],
   variable: "--font-cormorant",
   display: "swap",
   fallback: ["Garamond", "Times New Roman", "serif"],
 });
 
-export const libreCaslon = Libre_Caslon_Text({
-  subsets: ["latin"],
-  weight: ["400"],
+export const libreCaslon = localFont({
+  src: [{ path: "../fonts/libre-caslon-text-latin-400-normal.woff2", weight: "400", style: "normal" }],
   variable: "--font-libre-caslon",
   display: "swap",
   fallback: ["Georgia", "serif"],
 });
 
-export const montserrat = Montserrat({
-  subsets: ["latin"],
-  weight: ["500", "600"],
+export const montserrat = localFont({
+  src: [{ path: "../fonts/montserrat-latin-wght-normal.woff2", weight: "100 900", style: "normal" }],
   variable: "--font-montserrat",
   display: "swap",
   fallback: ["Helvetica Neue", "Arial", "sans-serif"],
 });
 
-export const jost = Jost({
-  subsets: ["latin"],
-  weight: ["400"],
+export const jost = localFont({
+  src: [{ path: "../fonts/jost-latin-wght-normal.woff2", weight: "100 900", style: "normal" }],
   variable: "--font-jost",
   display: "swap",
   fallback: ["Futura", "Helvetica Neue", "sans-serif"],
