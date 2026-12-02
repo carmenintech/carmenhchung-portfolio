@@ -1,0 +1,1041 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f1eeea;
+  --ink: #1e1e1e;
+  --heading: #141414;
+
+  /* The accents are stored as channel triplets so the hairline rules can
+     take an alpha (rgb(var(--accent-rgb) / 0.75)) without a second copy of
+     the colour to keep in sync. */
+  --accent-rgb: 184 134 11; /* #B8860B */
+  --accent-deep-rgb: 133 96 10; /* #85600A */
+  --accent: rgb(var(--accent-rgb));
+  --accent-deep: rgb(var(--accent-deep-rgb));
+  --gold: #d9a21b;
+
+  /* The dark chapters. */
+  --night: #171614;
+  --night-ink: #d8d2c8;
+  --night-heading: #ede8df;
+
+  --hairline: rgba(17, 17, 17, 0.35);
+
+  --f-display: var(--font-playfair), "Didot", "Bodoni 72", serif;
+  --f-title: var(--font-cormorant), "Garamond", "Times New Roman", serif;
+  --f-body: var(--font-libre-caslon), Georgia, serif;
+  --f-sub: var(--font-bodoni), "Didot", "Times New Roman", serif;
+  --f-nav: var(--font-montserrat), "Helvetica Neue", Arial, sans-serif;
+  --f-micro: var(--font-jost), "Futura", "Helvetica Neue", sans-serif;
+}
+
+html {
+  background: var(--bg);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: #111;
+  font-family: var(--f-body);
+  overflow-x: hidden;
+}
+
+a {
+  color: #111;
+}
+
+::selection {
+  background: var(--heading);
+  color: var(--bg);
+}
+
+:focus-visible {
+  outline: 1.5px solid currentColor;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Hero. One header: nav, the name/portrait row, the footnote, in a single
+   flex column with one gap value, rather than each carrying its own margin.
+   --------------------------------------------------------------------------- */
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 72px clamp(20px, 5vw, 80px) 96px;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px clamp(20px, 3vw, 44px);
+  margin-bottom: -24px;
+  font-family: var(--f-nav);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.nav-link {
+  padding-bottom: 6px;
+  border-bottom: 1px solid transparent;
+  color: var(--heading);
+  text-decoration: none;
+}
+
+.nav-link[aria-current="page"] {
+  border-bottom-color: var(--accent);
+}
+
+.hero-row {
+  display: flex;
+  flex-wrap: wrap-reverse;
+  align-items: center;
+  gap: 48px 72px;
+}
+
+.hero-text {
+  order: -1;
+  flex: 1 1 340px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.hero-name {
+  margin: 0;
+  font-family: var(--f-title);
+  font-weight: 500;
+  font-size: clamp(62px, 7.2vw, 110px);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.hero-rule {
+  display: block;
+  width: 48px;
+  height: 1px;
+  background: var(--heading);
+}
+
+.hero-sub {
+  margin: 0;
+  max-width: 380px;
+  font-family: var(--f-sub);
+  font-style: italic;
+  font-size: clamp(22px, 2vw, 28px);
+  line-height: 1.35;
+  color: var(--accent-deep);
+}
+
+/* The portrait sits centred in its flex item, capped at 440px (the mockup's
+   {{slicew}} default). */
+.hero-figure {
+  flex: 1 1 520px;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.hero-figure picture {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+}
+
+.hero-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hero-footnote {
+  margin: 0;
+  text-align: end;
+  font-family: var(--f-micro);
+  font-weight: 400;
+  font-size: 16px;
+  letter-spacing: 0.2em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  color: #2e2e2e;
+}
+
+/* ---------------------------------------------------------------------------
+   Chapters. Full-bleed bands that alternate dark / light. The numeral is a
+   giant italic Playfair glyph, absolutely positioned so most of it falls
+   outside the section and is clipped: only a corner of it shows. Everything
+   is sized in vw so the composition scales as a unit — numeral, hairline and
+   copy block keep their relationship at any width.
+
+   `clip`, not `hidden`: same clipping, but `hidden` also makes the section a
+   scroll container, which isn't wanted here.
+   --------------------------------------------------------------------------- */
+
+.chapter {
+  position: relative;
+  overflow: clip;
+  min-height: max(54vw, 760px);
+}
+
+.chapter[data-tone="dark"] {
+  background: var(--night);
+  color: var(--night-ink);
+}
+
+.chapter[data-tone="light"] {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.chapter-numeral {
+  position: absolute;
+  top: -19vw;
+  font-family: var(--f-display);
+  font-style: italic;
+  font-size: 51vw;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.chapter[data-tone="dark"] .chapter-numeral {
+  color: var(--night-heading);
+}
+
+.chapter[data-tone="light"] .chapter-numeral {
+  color: var(--night);
+}
+
+.chapter[data-numeral="left"] .chapter-numeral {
+  left: -10vw;
+}
+
+.chapter[data-numeral="right"] .chapter-numeral {
+  right: -9vw;
+}
+
+.chapter-rule {
+  position: absolute;
+  top: 11vw;
+  height: 1px;
+}
+
+.chapter[data-tone="dark"] .chapter-rule {
+  left: 42%;
+  right: 0;
+  background: rgb(var(--accent-rgb) / 0.75);
+}
+
+.chapter[data-tone="light"] .chapter-rule {
+  left: 0;
+  right: 58%;
+  background: rgb(var(--accent-deep-rgb) / 0.85);
+}
+
+.chapter-body {
+  position: relative;
+  padding: calc(11vw + 48px) 0 96px;
+}
+
+.chapter[data-tone="dark"] .chapter-body {
+  margin-left: 42%;
+  margin-right: 5.5vw;
+}
+
+.chapter[data-tone="light"] .chapter-body {
+  margin-left: 7vw;
+  margin-right: 44vw;
+}
+
+.chapter-title {
+  margin: 0 0 56px;
+  scroll-margin-top: 40px;
+  font-family: var(--f-title);
+  font-weight: 500;
+  font-size: clamp(46px, 4.6vw, 68px);
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.chapter[data-tone="dark"] .chapter-title {
+  color: var(--night-heading);
+}
+
+.chapter[data-tone="light"] .chapter-title {
+  color: var(--heading);
+}
+
+.chapter-copy {
+  column-count: 2;
+  column-gap: clamp(48px, 6vw, 96px);
+  font-family: var(--f-body);
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.chapter-copy p {
+  margin: 0 0 24px;
+  break-inside: avoid-column;
+}
+
+.chapter[data-tone="dark"] .chapter-aside {
+  color: var(--accent);
+}
+
+.chapter[data-tone="light"] .chapter-aside {
+  color: var(--accent-deep);
+}
+
+/* The aside is inline after its sentence on desktop; the line breaks that
+   set it apart on mobile are switched on there. */
+.chapter-br {
+  display: none;
+}
+
+/* The copy block narrows with the viewport (it's a percentage/vw of it), and
+   two columns inside it stop being readable well before the layout stops
+   fitting: at ~900px each would be ~200px, about 28 characters. One column
+   from there down; the rest of the composition is unchanged. */
+@media (max-width: 1000px) {
+  .chapter-copy {
+    column-count: 1;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Closing.
+   --------------------------------------------------------------------------- */
+
+.closing {
+  padding: 140px clamp(20px, 5vw, 80px) 120px;
+  color: #111;
+}
+
+.closing-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.closing-kicker-rule {
+  display: block;
+  width: 56px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.closing-headline {
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: clamp(34px, 4.2vw, 60px);
+  line-height: 1.1;
+}
+
+.closing-headline em {
+  color: var(--accent);
+}
+
+.closing-cols {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 64px;
+}
+
+.closing-text {
+  flex: 1 1 360px;
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+.closing-button-wrap {
+  margin-top: 16px;
+  display: flex;
+  justify-content: center;
+}
+
+.closing-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 32px;
+  background: var(--accent);
+  color: var(--bg);
+  font-family: var(--f-nav);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.closing-button-arrow {
+  font-size: 18px;
+  letter-spacing: 0;
+}
+
+/* ---------------------------------------------------------------------------
+   Footer.
+   --------------------------------------------------------------------------- */
+
+.site-footer {
+  margin: 0 clamp(20px, 5vw, 80px);
+  padding: 36px 0 56px;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px 40px;
+  font-family: var(--f-nav);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.footer-mark {
+  color: var(--heading);
+}
+
+.footer-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px clamp(20px, 3vw, 40px);
+}
+
+.footer-socials a {
+  color: var(--heading);
+  text-decoration: none;
+}
+
+/* ---------------------------------------------------------------------------
+   Mobile. The mockup at 390px: everything stacks, the numerals grow to
+   nearly the full width and bleed off the top, and the hero's text block
+   moves under the portrait, centred.
+   --------------------------------------------------------------------------- */
+
+@media (max-width: 768px) {
+  .hero {
+    gap: 32px;
+    padding: 28px 20px 40px;
+  }
+
+  .nav {
+    gap: 10px 18px;
+    margin-bottom: 0;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+  }
+
+  .hero-row {
+    display: block;
+  }
+
+  .hero-figure {
+    display: block;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+  .hero-figure picture {
+    display: block;
+    max-width: none;
+  }
+
+  .hero-text {
+    order: 0;
+    align-items: center;
+    gap: 0;
+    text-align: center;
+  }
+
+  .hero-name {
+    font-size: 64px;
+  }
+
+  .hero-rule {
+    margin: 20px 0;
+  }
+
+  .hero-sub {
+    font-size: 24px;
+  }
+
+  .hero-footnote {
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    line-height: 1.7;
+  }
+
+  .chapter {
+    min-height: 0;
+  }
+
+  .chapter-numeral {
+    top: -43vw;
+    font-size: 90vw;
+  }
+
+  .chapter[data-numeral="left"] .chapter-numeral {
+    left: -8vw;
+  }
+
+  .chapter[data-numeral="right"] .chapter-numeral {
+    right: -8vw;
+  }
+
+  .chapter-rule {
+    top: 50vw;
+  }
+
+  .chapter[data-tone="dark"] .chapter-rule {
+    left: 20px;
+    right: 0;
+  }
+
+  .chapter[data-tone="light"] .chapter-rule {
+    left: 0;
+    right: 20px;
+  }
+
+  .chapter-body,
+  .chapter[data-tone="dark"] .chapter-body,
+  .chapter[data-tone="light"] .chapter-body {
+    margin: 0;
+    padding: calc(50vw + 36px) 20px 64px;
+  }
+
+  .chapter-title {
+    margin-bottom: 32px;
+    scroll-margin-top: 20px;
+    font-size: 44px;
+  }
+
+  .chapter-copy {
+    line-height: 1.65;
+  }
+
+  .chapter-copy p {
+    margin-bottom: 22px;
+  }
+
+  .chapter-br {
+    display: inline;
+  }
+
+  .closing {
+    padding: 72px 20px 56px;
+  }
+
+  .closing-headline {
+    font-size: 32px;
+  }
+
+  .closing-text {
+    font-size: 17px;
+  }
+
+  .closing-button-wrap {
+    margin-top: 8px;
+    display: block;
+  }
+
+  .closing-button {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    padding: 18px 20px;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-align: center;
+  }
+
+  .site-footer {
+    padding: 28px 0 40px;
+    margin: 0 20px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Work page (/work). Prefixed so nothing here can leak into the home page's
+   classes. Breakpoints are the mockup's: 860px and 520px.
+   --------------------------------------------------------------------------- */
+
+.work-wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding-left: clamp(20px, 5vw, 80px);
+  padding-right: clamp(20px, 5vw, 80px);
+}
+
+.work-top .nav {
+  margin-bottom: 0;
+  padding-top: 44px;
+}
+
+.work-eyebrow {
+  margin: 0;
+  font-family: var(--f-nav);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--accent-deep);
+}
+
+.work-band--dark .work-eyebrow {
+  color: var(--accent);
+}
+
+.work-h1,
+.work-h2 {
+  font-family: var(--f-title);
+  font-weight: 500;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.work-hero {
+  padding: 72px 0 96px;
+}
+
+.work-hero-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 400px);
+  gap: 48px clamp(40px, 6vw, 96px);
+  align-items: center;
+}
+
+.work-h1 {
+  margin: 22px 0 0;
+  max-width: 17em;
+  font-size: clamp(42px, 5.6vw, 84px);
+  letter-spacing: 0.005em;
+  color: var(--heading);
+}
+
+.work-lede {
+  margin-top: 32px;
+  max-width: 620px;
+  font-size: 20px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+.work-lede p {
+  margin: 0 0 1.65em;
+}
+
+.work-lede p:last-child {
+  margin-bottom: 0;
+}
+
+.work-hero-img img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.work-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 72px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--hairline);
+}
+
+.work-stat {
+  padding: 28px 24px 0 0;
+}
+
+.work-stat + .work-stat {
+  padding-left: 28px;
+  border-left: 1px solid var(--hairline);
+}
+
+.work-stat-n {
+  font-family: var(--f-title);
+  font-weight: 500;
+  font-size: clamp(48px, 5vw, 76px);
+  line-height: 1;
+  font-variant-numeric: lining-nums;
+  white-space: nowrap;
+  color: var(--accent);
+}
+
+.work-stat-arrow {
+  display: inline-block;
+  width: 0.5em;
+  height: 0.2em;
+  margin: 0 0.12em;
+  vertical-align: 0.14em;
+  overflow: visible;
+}
+
+.work-stat-l {
+  margin: 14px 0 0;
+  font-family: var(--f-nav);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--heading);
+}
+
+.work-stat-c {
+  margin: 6px 0 0;
+  font-size: 15px;
+  color: #4a463f;
+}
+
+/* Bands */
+
+.work-band {
+  padding: 120px 0;
+}
+
+.work-band--dark {
+  background: var(--night);
+  color: var(--night-ink);
+}
+
+.work-band--light {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.work-case {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 56px clamp(48px, 7vw, 112px);
+  align-items: start;
+}
+
+.work-h2 {
+  margin: 18px 0 0;
+  font-size: clamp(38px, 4.2vw, 62px);
+  color: var(--heading);
+}
+
+.work-band--dark .work-h2 {
+  color: var(--night-heading);
+}
+
+.work-h2--sec {
+  margin-top: 14px;
+  font-size: clamp(36px, 3.8vw, 56px);
+}
+
+.work-h2--cta {
+  max-width: 900px;
+  font-size: clamp(38px, 4.6vw, 68px);
+}
+
+.work-stick {
+  position: sticky;
+  top: 48px;
+}
+
+.work-intro {
+  margin-top: 28px;
+  font-size: 18px;
+  line-height: 1.72;
+}
+
+.work-intro p {
+  margin: 0 0 1.72em;
+}
+
+.work-intro p:last-child {
+  margin-bottom: 0;
+}
+
+.work-pillars {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px 44px;
+  margin-top: 56px;
+}
+
+.work-pillars[data-sticky] {
+  margin-top: 28px;
+}
+
+.work-pillar {
+  padding-top: 22px;
+  border-top: 1px solid var(--accent);
+}
+
+.work-pillar h3 {
+  margin: 0 0 12px;
+  font-family: var(--f-sub);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.2;
+  color: var(--heading);
+}
+
+.work-band--dark .work-pillar h3 {
+  color: var(--night-heading);
+}
+
+.work-pillar p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.work-band--dark .work-pillar p {
+  color: var(--night-ink);
+}
+
+.work-pillar strong {
+  font-weight: 400;
+  font-size: 1.08em;
+  font-variant-numeric: lining-nums;
+  white-space: nowrap;
+  color: var(--accent);
+}
+
+/* Testimonials */
+
+.work-feature {
+  max-width: 980px;
+  margin: 56px 0 0;
+}
+
+.work-feature-mark {
+  height: 44px;
+  font-family: var(--f-display);
+  font-size: 96px;
+  line-height: 0.6;
+  color: var(--accent);
+}
+
+.work-feature blockquote {
+  margin: 0;
+  font-family: var(--f-title);
+  font-weight: 500;
+  font-style: italic;
+  font-size: clamp(28px, 3.4vw, 46px);
+  line-height: 1.2;
+  color: var(--night-heading);
+}
+
+.work-who {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.work-av {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  font-family: var(--f-title);
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+.work-who-nm {
+  margin: 0;
+  font-family: var(--f-nav);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--night-heading);
+}
+
+.work-who-rl {
+  margin: 3px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+  opacity: 0.8;
+}
+
+.work-qgrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px 40px;
+  margin-top: 72px;
+}
+
+.work-q {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin: 0;
+  padding-top: 28px;
+  border-top: 1px solid rgba(237, 232, 223, 0.22);
+}
+
+.work-q > p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--night-ink);
+}
+
+.work-q .work-who {
+  margin-top: 26px;
+}
+
+/* Contact */
+
+.work-cta {
+  padding: 120px 0 0;
+}
+
+.work-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 44px;
+  padding: 20px 32px;
+  background: var(--accent);
+  color: var(--bg);
+  font-family: var(--f-nav);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.work-btn-arrow {
+  font-size: 18px;
+  letter-spacing: 0;
+}
+
+/* The shared footer already carries its own side margin; here the wrapper
+   supplies it. */
+.work-foot {
+  margin-top: 96px;
+  padding-bottom: 72px;
+}
+
+.work-foot .site-footer {
+  margin: 0;
+  padding: 28px 0 44px;
+}
+
+@media (max-width: 860px) {
+  .work-hero {
+    padding: 48px 0 64px;
+  }
+
+  .work-hero-top {
+    grid-template-columns: 1fr;
+  }
+
+  .work-hero-img {
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto;
+  }
+
+  .work-stats {
+    grid-template-columns: 1fr 1fr;
+    margin-top: 48px;
+  }
+
+  .work-stat,
+  .work-stat + .work-stat {
+    padding: 24px 12px 28px 0;
+    border-bottom: 1px solid var(--hairline);
+    border-left: 0;
+  }
+
+  .work-stat:nth-child(even) {
+    padding-left: 20px;
+    border-left: 1px solid var(--hairline);
+  }
+
+  .work-band {
+    padding: 72px 0;
+  }
+
+  .work-case {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .work-pillars {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .work-stick {
+    position: static;
+  }
+
+  .work-qgrid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    margin-top: 48px;
+  }
+
+  .work-cta {
+    padding-top: 72px;
+  }
+
+  .work-foot {
+    padding-bottom: 48px;
+  }
+}
+
+@media (max-width: 520px) {
+  .work-lede {
+    font-size: 18px;
+  }
+
+  .work-btn {
+    display: flex;
+    justify-content: center;
+    padding: 18px 20px;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-align: center;
+  }
+
+  .work-foot .site-footer {
+    padding: 28px 0 40px;
+  }
+}
