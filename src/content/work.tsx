@@ -23,7 +23,7 @@ export const ZERO_TO_ONE = {
   title: "Zero to one.",
   intro: [
     "I do some of my best work where the playbook doesn’t exist yet - where there are a lot of unknowns and very few clear answers.",
-    "In a fast-moving environment full of ambiguity, I get hands-on, find the signal in the noise, and deliver high impact results.", 
+    "In a fast-moving environment full of ambiguity, I get hands-on, find the signal in the noise, and deliver high impact results.",
     "From building a greenfield product to diversify the core business, launching a platform from scratch, or fixing a legacy pricing model - I’m not afraid to get stuck in the weeds, down to the very last detail.",
   ],
   pillars: [
@@ -63,7 +63,7 @@ export const ZERO_TO_ONE = {
       body: (
         <>
           I am comfortable leading teams in other specialties. At Sensand, I was responsible for
-          teams across product, design, growth, sales, and marketing. 
+          teams across product, design, growth, sales, and marketing.
         </>
       ),
     },
@@ -74,8 +74,8 @@ export const AT_SCALE = {
   id: "at-scale",
   title: "Strategy at scale.",
   intro: [
-    "In larger organisations, the job changes. It’s less about doing everything yourself and more about raising the standard, aligning many moving parts as quickly as possible, and making decisions that hold up at scale.", 
-    "At Canva, I currently am Head of Product Growth, leading teams that build monetisable initiatives in the core product (including AI), upgrade paths across web and mobile, and billing and payment platforms.", 
+    "In larger organisations, the job changes. It’s less about doing everything yourself and more about raising the standard, aligning many moving parts as quickly as possible, and making decisions that hold up at scale.",
+    "At Canva, I currently am Head of Product Growth, leading teams that build monetisable initiatives in the core product (including AI), upgrade paths across web and mobile, and billing and payment platforms.",
     "The relentless focus is on all things product growth: driving paid conversion, paid retention, and monthly active users.",
   ],
   pillars: [
@@ -104,6 +104,7 @@ export const FEATURED_TESTIMONIAL: Testimonial = {
   quote:
     "When I first began working with Carmen the experience was akin to getting prescription glasses for the first time. My eyes were literally opened to just how much of a difference a great PM can make. ",
   name: "Hamish Snow",
+  role: "Lead Product Designer, Atlassian",
   initials: "HS",
 };
 
